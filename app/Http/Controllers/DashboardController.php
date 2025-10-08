@@ -6,11 +6,17 @@ use App\Models\Parceiro;
 use App\Models\Premio;
 use App\Models\Resgate;
 use App\Models\Ponto;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     public function index()
     {
+        // Verificar se o usuário está autenticado
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
+
         $totalParceiros = Parceiro::count();
         $totalPremios = Premio::count();
         $totalResgates = Resgate::count();
